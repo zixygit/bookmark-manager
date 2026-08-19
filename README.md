@@ -2,8 +2,6 @@
 
 A clean, modern bookmark manager that runs entirely in your browser. No login, no backend, no sync — your bookmarks live in `localStorage` and stay with you across refreshes.
 
-![Bookmark Manager screenshot](./screenshot.png)
-
 🔗 **Live demo:** https://zixygit.github.io/bookmark-manager/
 
 ---
