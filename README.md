@@ -4,7 +4,7 @@ A clean, modern bookmark manager that runs entirely in your browser. No login, n
 
 ![Bookmark Manager screenshot](./screenshot.png)
 
-🔗 **Live demo:** _Add your deployed URL here (GitHub Pages / Vercel)_
+🔗 **Live demo:** https://zixygit.github.io/bookmark-manager/
 
 ---
 
