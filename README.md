@@ -1,5 +1,7 @@
 # 🔖 Bookmark Manager
 
+[![Tests](https://github.com/zixygit/bookmark-manager/actions/workflows/test.yml/badge.svg)](https://github.com/zixygit/bookmark-manager/actions)
+
 A clean, modern bookmark manager that runs entirely in your browser. No login, no backend, no sync — your bookmarks live in `localStorage` and stay with you across refreshes.
 
 🔗 **Live demo:** https://zixygit.github.io/bookmark-manager/
@@ -51,6 +53,9 @@ npm run build
 
 # 4. Preview the production build locally
 npm run preview
+
+# 5. Run the tests (Node 18+)
+npm test
 ```
 
 > **Node 18+** is required.
