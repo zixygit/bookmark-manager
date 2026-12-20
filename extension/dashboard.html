@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="icons/icon48.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saved Tabs – Bookmark Later</title>
+    <link rel="stylesheet" href="bookmark-later.css" />
+  </head>
+  <body class="dashboard">
+    <div class="later-page">
+      <header class="header">
+        <div class="header-brand">
+          <img class="logo" src="icons/icon48.png" alt="" width="36" height="36" />
+          <div>
+            <h1 class="header-title">Saved Tabs</h1>
+            <span class="header-count" id="count">0 saved</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn-icon" type="button" title="Toggle theme" aria-label="Toggle dark mode">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="reminders-section" aria-labelledby="reminders-title">
+        <h2 class="section-title" id="reminders-title">Upcoming reminders</h2>
+        <ul class="reminder-list" id="reminder-list"></ul>
+        <p class="hint" id="no-reminders">No reminders yet. Choose a reminder time when you save a tab.</p>
+      </section>
+
+      <section class="dashboard-toolbar" aria-label="Search, filter and sort saved tabs">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="search" type="search" placeholder="Search title, URL or notes…" aria-label="Search saved tabs" />
+        </div>
+        <div class="status-filters" id="status-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="filter-chip" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-status="active" aria-pressed="false">To revisit</button>
+          <button type="button" class="filter-chip" data-status="completed" aria-pressed="false">Completed</button>
+        </div>
+        <label class="sort-field">
+          <span class="field-label">Sort</span>
+          <select id="sort" aria-label="Sort saved tabs">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="reminder">Reminder time</option>
+          </select>
+        </label>
+      </section>
+
+      <main>
+        <div id="saved-list" class="bookmark-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <h2 class="empty-title" id="empty-title">No saved tabs yet</h2>
+          <p class="empty-desc" id="empty-desc"></p>
+          <button type="button" class="btn-secondary" id="empty-action" hidden>Clear search and filters</button>
+        </div>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

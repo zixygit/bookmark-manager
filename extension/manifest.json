@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Later",
+  "version": "1.0.0",
+  "description": "Save any open tab for later without leaving the tab you are working on. Get reminders and reopen saved pages.",
+  "permissions": ["tabs", "storage", "alarms", "notifications"],
+  "action": {
+    "default_title": "Bookmark Later",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
