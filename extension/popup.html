@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Later</title>
+    <link rel="stylesheet" href="bookmark-later.css" />
+  </head>
+  <body class="popup">
+    <div class="later-app">
+      <header class="later-header">
+        <div class="later-brand">
+          <img src="icons/icon48.png" alt="" width="28" height="28" />
+          <div>
+            <h1 class="later-title">Bookmark Later</h1>
+            <p class="later-subtitle">Save a tab without leaving this one</p>
+          </div>
+        </div>
+        <button
+          id="open-dashboard"
+          class="btn-icon"
+          type="button"
+          title="Open saved tabs dashboard"
+          aria-label="Open saved tabs dashboard"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="later-options" aria-label="Save options">
+        <label class="field">
+          <span class="field-label">Notes (optional)</span>
+          <textarea id="notes" rows="2" maxlength="500" placeholder="Why are you saving this page?"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Reminder</span>
+            <select id="reminder-preset">
+              <option value="now">Save now</option>
+              <option value="1h">Remind me in 1 hour</option>
+              <option value="tomorrow">Remind me tomorrow (9:00)</option>
+              <option value="custom">Choose a custom date and time</option>
+            </select>
+          </label>
+          <label class="field" id="custom-time-field" hidden>
+            <span class="field-label">Date and time</span>
+            <input id="custom-time" type="datetime-local" />
+          </label>
+        </div>
+      </section>
+
+      <section class="later-tabs" aria-label="Open tabs">
+        <div class="tabs-toolbar">
+          <h2 class="section-title">Open tabs</h2>
+          <input id="tab-search" type="search" placeholder="Filter tabs…" aria-label="Filter open tabs" />
+        </div>
+        <ul id="tab-list" class="tab-list"></ul>
+        <p id="no-tabs" class="hint" hidden>No open tabs match your filter.</p>
+      </section>
+
+      <div id="message" class="later-message" role="status" aria-live="polite" hidden></div>
+
+      <footer class="popup-footer">
+        <span id="selected-count" class="hint">0 tabs selected</span>
+        <button id="save-button" type="button" class="btn-primary" disabled>Bookmark Later</button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
