@@ -286,11 +286,18 @@ export function markReminderNotified(bookmarks, ids, now = Date.now()) {
 }
 
 /**
- * Active (not completed) saved tabs that have a reminder, soonest first.
+ * Active (not completed) saved tabs that still have a reminder to show, soonest
+ * first. A reminder that was already shown and is past due is hidden, so the
+ * dashboard list stays clean after the notification fires.
  */
-export function upcomingReminders(bookmarks) {
+export function upcomingReminders(bookmarks, now = Date.now()) {
   return (Array.isArray(bookmarks) ? bookmarks : [])
-    .filter((b) => b.reminderAt != null && !b.completed)
+    .filter(
+      (b) =>
+        b.reminderAt != null &&
+        !b.completed &&
+        !(b.reminderNotified && b.reminderAt <= now)
+    )
     .sort((a, b) => a.reminderAt - b.reminderAt)
 }
 

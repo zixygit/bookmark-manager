@@ -163,6 +163,17 @@ function updateFooter() {
   els.count.textContent = `${count} tab${count === 1 ? '' : 's'} selected`
   els.save.disabled = count === 0 || state.saving
   els.save.textContent = state.saving ? 'Saving…' : count > 0 ? `Bookmark Later (${count})` : 'Bookmark Later'
+  updateNotesField(count)
+}
+
+function updateNotesField(count) {
+  if (count > 1) {
+    els.notes.disabled = true
+    els.notes.placeholder = 'Notes can be added when one tab is selected'
+  } else {
+    els.notes.disabled = false
+    els.notes.placeholder = 'Why are you saving this page?'
+  }
 }
 
 async function handleSave() {
@@ -195,7 +206,9 @@ async function handleSave() {
   }
 
   const counts = { created: 0, updated: 0, duplicate: 0, ineligible: 0 }
-  const notes = els.notes.value
+  // One note belongs to one tab. Saving several tabs at once leaves notes empty
+  // so the same text is never copied into every tab.
+  const notes = selectedTabs.length === 1 ? els.notes.value : ''
   for (const tab of selectedTabs) {
     const outcome = saveTabToBookmarks(bookmarks, tab, {
       notes,
