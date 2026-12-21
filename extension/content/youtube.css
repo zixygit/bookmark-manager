@@ -1,0 +1,114 @@
+/* Bookmark Later – "Save for Later" button on YouTube video cards.
+   The button sits on the thumbnail (top-left) and uses its own dark chip so it
+   reads well on both light and dark YouTube themes. */
+
+.bm-yt-host {
+  position: relative !important;
+}
+
+button.bm-yt-save {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+  z-index: 10 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  max-width: calc(100% - 16px) !important;
+  margin: 0 !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 999px !important;
+  background: rgba(15, 15, 15, 0.86) !important;
+  color: #ffffff !important;
+  font-family: Roboto, Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+  opacity: 0.92 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease !important;
+}
+
+button.bm-yt-save:hover {
+  opacity: 1 !important;
+  background: #27272a !important;
+  transform: translateY(-1px);
+}
+
+button.bm-yt-save:active {
+  transform: translateY(0);
+}
+
+button.bm-yt-save:focus-visible {
+  outline: 2px solid #a5b4fc !important;
+  outline-offset: 2px !important;
+}
+
+button.bm-yt-save.is-saved {
+  background: #4f46e5 !important;
+  border-color: #a5b4fc !important;
+}
+
+button.bm-yt-save.is-saved:hover {
+  background: #4338ca !important;
+}
+
+button.bm-yt-save:disabled {
+  opacity: 0.6 !important;
+  cursor: wait !important;
+}
+
+/* Smaller cards (watch sidebar, Shorts shelf, new lockup cards): keep the chip
+   compact so it does not cover the title. */
+ytd-compact-video-renderer button.bm-yt-save,
+ytd-reel-item-renderer button.bm-yt-save,
+yt-lockup-view-model button.bm-yt-save {
+  top: 6px !important;
+  left: 6px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+}
+
+ytd-reel-item-renderer button.bm-yt-save {
+  max-width: calc(100% - 12px) !important;
+}
+
+/* Toast */
+.bm-yt-toast {
+  position: fixed !important;
+  left: 20px !important;
+  bottom: 20px !important;
+  z-index: 2147483000 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  background: rgba(15, 15, 15, 0.94) !important;
+  color: #ffffff !important;
+  font-family: Roboto, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bm-yt-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bm-yt-toast.is-error {
+  background: #b91c1c !important;
+}
