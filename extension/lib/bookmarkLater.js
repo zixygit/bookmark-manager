@@ -5,6 +5,7 @@
  * the Node test suite. Nothing in this file touches chrome.* APIs or the DOM.
  */
 import { suggestTitleFromUrl } from './utils.js'
+import { fuzzyScore } from './search.js'
 
 const HOUR_MS = 60 * 60 * 1000
 
@@ -34,8 +35,9 @@ export function isBookmarkableUrl(url) {
 
 /**
  * Normalize a URL for duplicate detection. Protocol and host are compared
- * case-insensitively, a trailing slash on the path is ignored, and the query
- * string and hash keep their case (video IDs and tokens are case-sensitive).
+ * case-insensitively, a leading "www." and a trailing slash on the path are
+ * ignored, and the query string and hash keep their case (video IDs and tokens
+ * are case-sensitive).
  *
  * @param {string} url
  * @returns {string}
@@ -44,7 +46,8 @@ export function normalizeUrl(url) {
   try {
     const u = new URL(String(url).trim())
     const path = u.pathname.replace(/\/+$/, '')
-    return `${u.protocol}//${u.host.toLowerCase()}${path}${u.search}${u.hash}`
+    const host = u.host.toLowerCase().replace(/^www\./, '')
+    return `${u.protocol}//${host}${path}${u.search}${u.hash}`
   } catch {
     return String(url).trim().toLowerCase()
   }
@@ -183,6 +186,10 @@ export function saveTabToBookmarks(bookmarks, tab, options = {}) {
     if (reminderAt && reminderAt !== existing.reminderAt) {
       next.reminderAt = reminderAt
       next.reminderNotified = false
+      next.reminderNotifiedAt = null
+      // A new reminder reopens a done tab so the reminder can fire.
+      next.completed = false
+      next.completedAt = null
       changed = true
     }
     if (!existing.title && String(tab?.title || '').trim()) {
@@ -295,14 +302,14 @@ export function upcomingReminders(bookmarks) {
  * @returns {Array}
  */
 export function filterAndSortBookmarks(bookmarks, { query = '', status = 'all', sort = 'newest' } = {}) {
-  const needle = String(query || '').trim().toLowerCase()
+  const needle = String(query || '').trim()
 
   const filtered = (Array.isArray(bookmarks) ? bookmarks : []).filter((b) => {
     if (status === 'active' && b.completed) return false
     if (status === 'completed' && !b.completed) return false
     if (!needle) return true
-    const haystack = `${b.title || ''}\n${b.url || ''}\n${b.notes || ''}`.toLowerCase()
-    return haystack.includes(needle)
+    const haystack = `${b.title || ''}\n${b.url || ''}\n${b.notes || ''}`
+    return fuzzyScore(haystack, needle) > 0
   })
 
   // Sort index-based pairs so ties stay stable and deterministic. Tabs saved
