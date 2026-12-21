@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Bookmark Later",
-  "version": "1.0.0",
-  "description": "Save any open tab for later without leaving the tab you are working on. Get reminders and reopen saved pages.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Save any open tab or YouTube video for later. Set reminders and reopen saved pages from one clean dashboard.",
   "permissions": ["tabs", "storage", "alarms", "notifications"],
   "action": {
     "default_title": "Bookmark Later",
@@ -25,5 +26,13 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content/youtube.js"],
+      "css": ["content/youtube.css"],
+      "run_at": "document_idle"
+    }
+  ]
 }

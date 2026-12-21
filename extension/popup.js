@@ -87,6 +87,13 @@ async function init() {
   els.dashboard.addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') })
   })
+  els.save.title = 'Save selected tabs (Ctrl+Enter)'
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault()
+      if (!els.save.disabled) els.save.click()
+    }
+  })
 }
 
 function renderTabs() {
