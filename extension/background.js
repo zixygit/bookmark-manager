@@ -127,7 +127,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === CHECK_ALARM) {
     scheduleReminderCheck()
   } else if (alarm.name.startsWith(REMINDER_ALARM_PREFIX)) {
-    scheduleReminderCheck().then(syncReminderAlarms)
+    // Marking a reminder as sent changes storage, which runs syncReminderAlarms.
+    scheduleReminderCheck()
   }
 })
 
