@@ -383,3 +383,15 @@ test('filterAndSortBookmarks finds small typos and letter gaps', () => {
   assert.deepEqual(filterAndSortBookmarks(list, { query: 'gthb' }).map((b) => b.id), ['gh'])
   assert.deepEqual(filterAndSortBookmarks(list, { query: 'daily newz' }).map((b) => b.id), ['news'])
 })
+
+test('upcomingReminders hides reminders that were already shown and are past due', () => {
+  const base = createSavedTab(tab(), { now: 100, reminderAt: 500 })
+  const future = createSavedTab(tab({ url: 'https://future.example.com' }), { now: 200, reminderAt: 5000 })
+  const sent = markReminderNotified([base], [base.id], 600)[0]
+  const sentFuture = { ...future, id: 'future-sent', reminderNotified: true }
+
+  assert.deepEqual(upcomingReminders([base], 1000).map((b) => b.id), [base.id])
+  assert.deepEqual(upcomingReminders([sent, future, sentFuture], 1000).map((b) => b.id), [future.id, 'future-sent'])
+  // A sent reminder stays hidden after its time has passed.
+  assert.deepEqual(upcomingReminders([sent, future], 6000).map((b) => b.id), [future.id])
+})
