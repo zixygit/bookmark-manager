@@ -346,3 +346,40 @@ test('formatFullReminder and formatSavedDate return readable strings', () => {
   assert.ok(formatSavedDate(ts).length > 0)
   assert.equal(formatSavedDate(undefined), '')
 })
+
+test('saveTabToBookmarks reopens a completed tab when a new reminder is set', () => {
+  const first = saveTabToBookmarks([], tab(), { now: 100 })
+  const done = updateBookmark(first.bookmarks, first.bookmarks[0].id, { completed: true }, 200)
+  const again = saveTabToBookmarks(done.bookmarks, tab(), { reminderAt: 5000, now: 300 })
+
+  assert.equal(again.result.status, 'updated')
+  assert.equal(again.bookmarks[0].completed, false)
+  assert.equal(again.bookmarks[0].completedAt, null)
+  assert.equal(again.bookmarks[0].reminderAt, 5000)
+  assert.equal(dueReminders(again.bookmarks, 6000).length, 1)
+  assert.equal(upcomingReminders(again.bookmarks).length, 1)
+})
+
+test('normalizeUrl ignores a leading www. so www and bare hosts are duplicates', () => {
+  assert.equal(normalizeUrl('https://www.example.com/x'), 'https://example.com/x')
+  assert.equal(
+    normalizeUrl('https://www.example.com/x/'),
+    normalizeUrl('https://example.com/x')
+  )
+  const first = saveTabToBookmarks([], tab({ url: 'https://www.example.com/page' }), { now: 100 })
+  const second = saveTabToBookmarks(first.bookmarks, tab({ url: 'https://example.com/page' }), { now: 200 })
+  assert.equal(second.result.status, 'duplicate')
+  assert.equal(second.bookmarks.length, 1)
+})
+
+test('filterAndSortBookmarks finds small typos and letter gaps', () => {
+  const list = [
+    createSavedTab(tab({ url: 'https://docs.example.com/guide', title: 'User guide' }), { now: 3, id: 'guide' }),
+    createSavedTab(tab({ url: 'https://news.example.com/today', title: 'Daily news' }), { now: 2, id: 'news' }),
+    createSavedTab(tab({ url: 'https://github.com/zixygit', title: 'GitHub profile' }), { now: 1, id: 'gh' }),
+  ]
+
+  assert.deepEqual(filterAndSortBookmarks(list, { query: 'gude' }).map((b) => b.id), ['guide'])
+  assert.deepEqual(filterAndSortBookmarks(list, { query: 'gthb' }).map((b) => b.id), ['gh'])
+  assert.deepEqual(filterAndSortBookmarks(list, { query: 'daily newz' }).map((b) => b.id), ['news'])
+})
