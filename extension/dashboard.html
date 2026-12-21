@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saved Tabs – Bookmark Later</title>
     <link rel="stylesheet" href="bookmark-later.css" />
+    <link rel="stylesheet" href="enhancements.css" />
   </head>
   <body class="dashboard">
     <div class="later-page">
@@ -13,11 +14,14 @@
         <div class="header-brand">
           <img class="logo" src="icons/icon48.png" alt="" width="36" height="36" />
           <div>
-            <h1 class="header-title">Saved Tabs</h1>
+            <h1 class="header-title">Bookmark Later</h1>
             <span class="header-count" id="count">0 saved</span>
           </div>
         </div>
         <div class="header-actions">
+          <button id="open-backup" class="btn-secondary btn-small" type="button" title="Backup and restore (B)">
+            Backup
+          </button>
           <button id="theme-toggle" class="btn-icon" type="button" title="Toggle theme" aria-label="Toggle dark mode">
             <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5" />
@@ -37,42 +41,88 @@
         </div>
       </header>
 
-      <section class="reminders-section" aria-labelledby="reminders-title">
+      <nav class="view-tabs" role="tablist" aria-label="Views">
+        <button
+          id="tab-tabs"
+          class="view-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="saved-list"
+          title="Saved tabs (1)"
+        >
+          Saved tabs <span class="tab-count" id="tab-count-tabs">0</span>
+        </button>
+        <button
+          id="tab-videos"
+          class="view-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="video-list"
+          title="Saved YouTube videos (2)"
+        >
+          YouTube <span class="tab-count" id="tab-count-videos">0</span>
+        </button>
+      </nav>
+
+      <section class="reminders-section" id="reminders-section" aria-labelledby="reminders-title">
         <h2 class="section-title" id="reminders-title">Upcoming reminders</h2>
         <ul class="reminder-list" id="reminder-list"></ul>
         <p class="hint" id="no-reminders">No reminders yet. Choose a reminder time when you save a tab.</p>
       </section>
 
-      <section class="dashboard-toolbar" aria-label="Search, filter and sort saved tabs">
+      <section class="dashboard-toolbar" aria-label="Search, filter and sort saved items">
         <div class="search-box">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input id="search" type="search" placeholder="Search title, URL or notes…" aria-label="Search saved tabs" />
+          <input id="search" type="search" placeholder="Search title, URL or notes…" aria-label="Search saved items" />
         </div>
-        <div class="status-filters" id="status-filters" role="group" aria-label="Filter by status">
+        <div class="status-filters" id="tabs-filters" role="group" aria-label="Filter saved tabs by status">
           <button type="button" class="filter-chip" data-status="all" aria-pressed="true">All</button>
           <button type="button" class="filter-chip" data-status="active" aria-pressed="false">To revisit</button>
           <button type="button" class="filter-chip" data-status="completed" aria-pressed="false">Completed</button>
         </div>
+        <div class="status-filters" id="video-filters" role="group" aria-label="Filter saved videos by status" hidden>
+          <button type="button" class="filter-chip" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-status="unwatched" aria-pressed="false">To watch</button>
+          <button type="button" class="filter-chip" data-status="watched" aria-pressed="false">Watched</button>
+        </div>
         <label class="sort-field">
           <span class="field-label">Sort</span>
-          <select id="sort" aria-label="Sort saved tabs">
+          <select id="sort" aria-label="Sort saved items">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
             <option value="title">Title (A–Z)</option>
             <option value="reminder">Reminder time</option>
+            <option value="channel" hidden>Channel (A–Z)</option>
           </select>
         </label>
       </section>
 
+      <p class="shortcut-hint" aria-label="Keyboard shortcuts">
+        <span><kbd>/</kbd>Search</span>
+        <span><kbd>1</kbd>Saved tabs</span>
+        <span><kbd>2</kbd>YouTube</span>
+        <span><kbd>B</kbd>Backup</span>
+        <span><kbd>Esc</kbd>Clear search</span>
+      </p>
+
       <main>
         <div id="saved-list" class="bookmark-grid"></div>
+        <div id="video-list" class="bookmark-grid video-grid" hidden></div>
         <div id="empty-state" class="empty-state" hidden>
-          <div class="empty-icon" aria-hidden="true">
+          <div class="empty-icon" id="empty-icon-tabs" aria-hidden="true">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div class="empty-icon" id="empty-icon-videos" aria-hidden="true" hidden>
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="4" />
+              <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
             </svg>
           </div>
           <h2 class="empty-title" id="empty-title">No saved tabs yet</h2>
@@ -80,6 +130,24 @@
           <button type="button" class="btn-secondary" id="empty-action" hidden>Clear search and filters</button>
         </div>
       </main>
+
+      <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-title">
+        <h2 id="backup-title">Backup and restore</h2>
+        <p>
+          Export a JSON file to keep a safe copy of your saved tabs and YouTube videos. Export an HTML file to
+          import them as normal browser bookmarks. Importing only adds new items and never deletes what you have.
+        </p>
+        <div class="backup-summary" id="backup-summary"></div>
+        <div class="backup-actions">
+          <button id="export-json" class="btn-primary" type="button">Export backup (JSON)</button>
+          <button id="export-html" class="btn-secondary" type="button">Export browser bookmarks (HTML)</button>
+          <button id="import-json" class="btn-secondary" type="button">Import backup (JSON)</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+        </div>
+        <div class="backup-footer">
+          <button id="backup-close" class="btn-secondary btn-small" type="button">Close</button>
+        </div>
+      </dialog>
 
       <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     </div>
